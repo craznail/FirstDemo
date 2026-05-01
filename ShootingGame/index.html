@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打飞机大战</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+        }
+
+        #gameContainer {
+            position: relative;
+            border: 2px solid #3a3a8a;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(60, 60, 200, 0.3);
+        }
+
+        canvas {
+            display: block;
+            border-radius: 6px;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(10, 10, 46, 0.85);
+            border-radius: 6px;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+
+        #overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #overlay h1 {
+            color: #fff;
+            font-size: 42px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(100, 150, 255, 0.8);
+        }
+
+        #overlay .subtitle {
+            color: #8888cc;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        #overlay .final-score {
+            color: #ffd700;
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        #startBtn {
+            padding: 14px 48px;
+            font-size: 20px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 2px;
+        }
+
+        #startBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .controls-info {
+            color: #6666aa;
+            font-size: 13px;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="overlay">
+            <h1>🛩️ 打飞机大战</h1>
+            <div class="subtitle">消灭所有敌机，守卫蓝天！</div>
+            <div class="final-score" id="finalScore"></div>
+            <button id="startBtn">开始游戏</button>
+            <div class="controls-info">
+                🎮 方向键 / WASD 移动<br>
+                🔫 空格键发射子弹<br>
+                ⏸️ P 键暂停
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
